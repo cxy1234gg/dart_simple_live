@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -35,7 +35,7 @@ jobs:
       - name: Build Android APK
         working-directory: simple_live_app
         run: |
-          flutter pub get
+          flutter pub add auto_orientation_v2:2.3.6
           flutter build apk --release --target-platform android-arm64 --split-per-abi
       - name: Verify APK
         shell: bash
